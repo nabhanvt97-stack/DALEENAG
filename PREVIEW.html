@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DALEENAG - Dashboard Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+    <style>
+        :root {
+            --barca-blue: #004D98;
+            --barca-red: #A50044;
+            --barca-yellow: #EDBB00;
+            --barca-green: #00C35A;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-500: #64748b;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--slate-50);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 100px;
+            color: var(--slate-900);
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            padding: 24px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        h1 { margin: 0; font-size: 24px; font-weight: 700; }
+        p.subtitle { margin: 4px 0 0; color: var(--slate-500); font-size: 14px; }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid var(--slate-100);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            margin-bottom: 16px;
+        }
+        
+        .ai-card {
+            background: linear-gradient(135deg, var(--barca-blue), #1e40af);
+            color: white;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,77,152,0.2);
+        }
+        .ai-blob {
+            position: absolute;
+            top: 0; right: 0;
+            width: 120px; height: 120px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            filter: blur(40px);
+            transform: translate(30%, -30%);
+        }
+        .card-row { display: flex; gap: 16px; align-items: flex-start; position: relative; z-index: 10; }
+        .icon-box { 
+            background: rgba(255,255,255,0.2); 
+            padding: 8px; 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+        .ai-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 12px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .vital-card {
+            padding: 16px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--slate-100);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .vital-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .vital-label { font-size: 12px; font-weight: 500; color: var(--slate-500); }
+        .vital-value { font-size: 20px; font-weight: 700; margin: 0; }
+        .tag-normal { 
+            display: inline-block; 
+            background: #dcfce7; 
+            color: #166534; 
+            font-size: 10px; 
+            font-weight: 700; 
+            padding: 2px 6px; 
+            border-radius: 99px; 
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .link { color: var(--barca-blue); font-size: 12px; font-weight: 700; text-decoration: none; }
+
+        .record-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid var(--slate-100);
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .record-item:hover { background: var(--slate-50); }
+        .record-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            margin-right: 12px;
+        }
+        .bg-blue { background: #eff6ff; color: var(--barca-blue); }
+        .bg-red { background: #fef2f2; color: var(--barca-red); }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            border-top: 1px solid var(--slate-100);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0 24px;
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex;
+            flex-col;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: var(--slate-500);
+            font-size: 11px;
+            font-weight: 500;
+        }
+        .nav-item.active { color: var(--barca-blue); }
+        .nav-item.active .material-symbols-rounded { font-variation-settings: 'FILL' 1; }
+        .material-symbols-rounded { font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <span class="material-symbols-rounded">grid_view</span>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="material-symbols-rounded">medical_information</span>
+            <span>Records</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="material-symbols-rounded">psychology</span>
+            <span>AI Assist</span>
+        </a>
+        <a href="#" class="nav-item">
+            <span class="material-symbols-rounded">person</span>
+            <span>Profile</span>
+        </a>
+    </div>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Namaste, John</h1>
+                <p class="subtitle">Your health is looking good today! 🌟</p>
+            </div>
+            <div style="width: 40px; height: 40px; background: var(--slate-100); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <span class="material-symbols-rounded">notifications</span>
+            </div>
+        </header>
+
+        <div class="card ai-card">
+            <div class="ai-blob"></div>
+            <div class="card-row">
+                <div class="icon-box">
+                    <span class="material-symbols-rounded">psychology</span>
+                </div>
+                <div>
+                    <h3 style="margin: 0 0 4px; font-size: 16px;">AI Insight</h3>
+                    <p style="margin: 0 0 12px; font-size: 13px; opacity: 0.9; line-height: 1.4;">
+                        Your recent lipid profile shows improvement. HDL has increased by 5%. Keep up the good work!
+                    </p>
+                    <button class="ai-btn">Ask AI Assistant</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2 style="font-size: 18px; margin: 0;">Vitals Overview</h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="vital-card">
+                <div class="vital-header">
+                    <span class="material-symbols-rounded" style="color: var(--barca-red);">favorite</span>
+                    <span class="vital-label">BP</span>
+                </div>
+                <p class="vital-value">120/80</p>
+                <div class="tag-normal">Normal</div>
+            </div>
+            <div class="vital-card">
+                <div class="vital-header">
+                    <span class="material-symbols-rounded" style="color: var(--barca-blue);">ecg_heart</span>
+                    <span class="vital-label">Heart Rate</span>
+                </div>
+                <p class="vital-value">72 <span style="font-size: 12px; color: var(--slate-500); font-weight: 400;">bpm</span></p>
+            </div>
+            <div class="vital-card">
+                <div class="vital-header">
+                    <span class="material-symbols-rounded" style="color: var(--barca-yellow);">water_drop</span>
+                    <span class="vital-label">Glucose</span>
+                </div>
+                <p class="vital-value">95 <span style="font-size: 12px; color: var(--slate-500); font-weight: 400;">mg/dL</span></p>
+            </div>
+            <div class="vital-card">
+                <div class="vital-header">
+                    <span class="material-symbols-rounded" style="color: grey;">monitor_weight</span>
+                    <span class="vital-label">Weight</span>
+                </div>
+                <p class="vital-value">70 <span style="font-size: 12px; color: var(--slate-500); font-weight: 400;">kg</span></p>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2 style="font-size: 18px; margin: 0;">Recent Records</h2>
+            <a href="#" class="link">View All</a>
+        </div>
+
+        <div class="record-item">
+            <div style="display: flex; align-items: center;">
+                <div class="record-icon bg-blue">
+                    <span class="material-symbols-rounded">lab_panel</span>
+                </div>
+                <div>
+                    <div style="font-weight: 600; font-size: 14px;">Blood Test Report</div>
+                    <div style="font-size: 12px; color: var(--slate-500);">Today • Metropolis Labs</div>
+                </div>
+            </div>
+            <span class="material-symbols-rounded" style="color: var(--slate-500);">chevron_right</span>
+        </div>
+
+        <div class="record-item">
+            <div style="display: flex; align-items: center;">
+                <div class="record-icon bg-red">
+                    <span class="material-symbols-rounded">prescriptions</span>
+                </div>
+                <div>
+                    <div style="font-weight: 600; font-size: 14px;">Prescription</div>
+                    <div style="font-size: 12px; color: var(--slate-500);">10 Dec • Dr. Sharma</div>
+                </div>
+            </div>
+            <span class="material-symbols-rounded" style="color: var(--slate-500);">chevron_right</span>
+        </div>
+
+    </div>
+</body>
+</html>
